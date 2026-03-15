@@ -217,11 +217,8 @@ export class ObsidianistSettingTab extends PluginSettingTab {
 				)
 				.addDropdown((component) =>
 					component
-						.addOption(
-							this.plugin.settings.defaultProjectId,
-							this.plugin.settings.defaultProjectName,
-						)
 						.addOptions(myProjectsOptions)
+						.setValue(this.plugin.settings.defaultProjectId)
 						.onChange((value) => {
 							this.plugin.settings.defaultProjectId = value;
 							this.plugin.settings.defaultProjectName =

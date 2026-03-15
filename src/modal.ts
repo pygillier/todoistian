@@ -57,8 +57,8 @@ export class DefaultProjectModal extends Modal {
 			//.setDesc('Set default project for todoist tasks in the current file')
 			.addDropdown((component) =>
 				component
-					.addOption(this.defaultProjectId, this.defaultProjectName)
 					.addOptions(myProjectsOptions)
+					.setValue(this.defaultProjectId)
 					.onChange((value) => {
 						console.debug(`project id  is ${value}`);
 						this.plugin.cacheOperation.setDefaultProjectForFile(

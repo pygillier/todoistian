@@ -344,16 +344,18 @@ export class TodoistSync {
 		comparisonKeys.forEach((key) => {
 			if (key == "labels") {
 				// Labels length is different or not all local tags in saved
-				const caseInsensitive = this.plugin.settings.caseInsensitiveTagMatching;
+				const caseInsensitive =
+					this.plugin.settings.caseInsensitiveTagMatching;
 				const compareFn = caseInsensitive
-					? (a: string, b: string) => a.toLowerCase() === b.toLowerCase()
+					? (a: string, b: string) =>
+							a.toLowerCase() === b.toLowerCase()
 					: (a: string, b: string) => a === b;
 				if (
 					local.labels?.length !== saved.labels.length ||
 					!local.labels
 						?.sort()
-						.every(
-							(val, index) => compareFn(val, saved.labels.sort()[index]),
+						.every((val, index) =>
+							compareFn(val, saved.labels.sort()[index]),
 						)
 				) {
 					changes["labels"] = local.labels;

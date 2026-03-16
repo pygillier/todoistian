@@ -242,7 +242,10 @@ export class CacheOperation {
 		}
 	}
 
-	getProjectIdByNameFromCache(projectName: string, caseInsensitive = false): string {
+	getProjectIdByNameFromCache(
+		projectName: string,
+		caseInsensitive = false,
+	): string {
 		const projects = this.plugin.settings.todoistTasksData.projects;
 
 		// Always try exact match first
@@ -254,7 +257,8 @@ export class CacheOperation {
 		// Fall back to case-insensitive match if enabled
 		if (caseInsensitive) {
 			const insensitiveMatch = projects.find(
-				(obj: Project) => obj.name.toLowerCase() === projectName.toLowerCase(),
+				(obj: Project) =>
+					obj.name.toLowerCase() === projectName.toLowerCase(),
 			);
 			if (insensitiveMatch) return insensitiveMatch.id;
 		}
@@ -267,7 +271,10 @@ export class CacheOperation {
 	 * Prefers an exact match; falls back to case-insensitive if enabled.
 	 * Returns the original name if no existing label is found.
 	 */
-	resolveExistingLabelName(labelName: string, caseInsensitive = false): string {
+	resolveExistingLabelName(
+		labelName: string,
+		caseInsensitive = false,
+	): string {
 		const cachedLabels = this.plugin.settings.todoistTasksData.labels ?? [];
 
 		// Exact match

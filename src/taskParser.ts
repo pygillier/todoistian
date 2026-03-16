@@ -75,7 +75,10 @@ export class TaskParser {
 		// Remap labels to match existing Todoist label casing
 		if (this.plugin.settings.caseInsensitiveTagMatching && task.labels) {
 			task.labels = task.labels.map((label) =>
-				this.plugin.cacheOperation.resolveExistingLabelName(label, true),
+				this.plugin.cacheOperation.resolveExistingLabelName(
+					label,
+					true,
+				),
 			);
 		}
 
@@ -240,12 +243,12 @@ export class TaskParser {
 	//tag compare
 	taskTagCompare(lineTask: TaskObject, todoistTask: LocalTask): boolean {
 		const lineTaskTags = lineTask.labels;
-        //console.log(dataviewTaskTags)
-  
-        const todoistTaskTags = todoistTask.labels;
-        //console.log(todoistTaskTags)
+		//console.log(dataviewTaskTags)
 
-        //content 是否修改
+		const todoistTaskTags = todoistTask.labels;
+		//console.log(todoistTaskTags)
+
+		//content 是否修改
 		if (lineTaskTags.length !== todoistTaskTags.length) return false;
 
 		const sortedLine = [...lineTaskTags].sort();
@@ -253,12 +256,11 @@ export class TaskParser {
 
 		if (this.plugin.settings.caseInsensitiveTagMatching) {
 			return sortedLine.every(
-				(val, index) => val.toLowerCase() === sortedTodoist[index].toLowerCase(),
+				(val, index) =>
+					val.toLowerCase() === sortedTodoist[index].toLowerCase(),
 			);
 		}
-		return sortedLine.every(
-			(val, index) => val === sortedTodoist[index],
-		);
+		return sortedLine.every((val, index) => val === sortedTodoist[index]);
 	}
 
 	//task status compare

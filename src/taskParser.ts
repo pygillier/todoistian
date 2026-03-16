@@ -7,9 +7,12 @@ const keywords = {
 	DUE_DATE: "🗓️|📅|📆|🗓",
 };
 
+// Matches bullet markers (- or *) and numbered list markers (1. 2. etc.)
+const LIST_MARKER = `(?:-|\\*|\\d+\\.)`;
+
 const REGEX = {
 	TODOIST_TAG: new RegExp(
-		`^[\\s]*[-] \\[[x ]\\] [\\s\\S]*${keywords.TODOIST_TAG}[\\s\\S]*$`,
+		`^[\\s]*${LIST_MARKER} \\[[x ]\\] [\\s\\S]*${keywords.TODOIST_TAG}[\\s\\S]*$`,
 		"i",
 	),
 	TODOIST_ID: /\[todoist_id::\s*\w+\]/,
@@ -28,13 +31,13 @@ const REGEX = {
 			`(${keywords.DUE_DATE})\\s?\\d{4}-\\d{2}-\\d{2}`,
 		),
 		REMOVE_INLINE_METADATA: /%%\[\w+::\s*\w+\]%%/,
-		REMOVE_CHECKBOX: /^(-|\*)\s+\[(x|X| )\]\s/,
-		REMOVE_CHECKBOX_WITH_INDENTATION: /^([ \t]*)?(-|\*)\s+\[(x|X| )\]\s/,
+		REMOVE_CHECKBOX: new RegExp(`^${LIST_MARKER}\\s+\\[(x|X| )\\]\\s`),
+		REMOVE_CHECKBOX_WITH_INDENTATION: new RegExp(`^([ \\t]*)?${LIST_MARKER}\\s+\\[(x|X| )\\]\\s`),
 		REMOVE_TODOIST_LINK: /\[link\]\(.*?\)/,
 	},
 	ALL_TAGS: /#[\w\u4e00-\u9fa5-]+/g,
-	TASK_CHECKBOX_CHECKED: /- \[(x|X)\] /,
-	TASK_INDENTATION: /^(\s{2,}|\t)(-|\*)\s+\[(x|X| )\]/,
+	TASK_CHECKBOX_CHECKED: new RegExp(`${LIST_MARKER} \\[(x|X)\\] `),
+	TASK_INDENTATION: new RegExp(`^(\\s{2,}|\\t)${LIST_MARKER}\\s+\\[(x|X| )\\]`),
 	TAB_INDENTATION: /^(\t+)/,
 	TASK_PRIORITY: /\s!!([1-4])\s/,
 	BLANK_LINE: /^\s*$/,

@@ -24,6 +24,7 @@ export interface TodoistianSettings {
 	statistics: Record<string, unknown>;
 	debugMode: boolean;
 	useAppURI: boolean;
+	caseInsensitiveTagMatching: boolean;
 	lastSyncTime: number;
 }
 
@@ -32,12 +33,13 @@ export const DEFAULT_SETTINGS: TodoistianSettings = {
 	apiInitialized: false,
 	defaultProjectName: "Inbox",
 	automaticSynchronizationInterval: 300, //default aync interval 300s
-	todoistTasksData: { projects: [], tasks: [], events: [] },
+	todoistTasksData: { projects: [], tasks: [], events: [], labels: [] },
 	fileMetadata: {},
 	enableFullVaultSync: false,
 	statistics: {},
 	debugMode: false,
 	useAppURI: true,
+	caseInsensitiveTagMatching: false,
 	lastSyncTime: new Date(
 		new Date().setDate(new Date().getDate() - 7),
 	).getTime(),
@@ -60,6 +62,7 @@ export class ObsidianistSettingTab extends PluginSettingTab {
 
 		this.addAPIKeySetting(generalGroup);
 		this.addDefaultProjectSetting(generalGroup);
+		this.addCaseInsensitiveTagSetting(generalGroup);
 		this.addDesktopLinkSetting(generalGroup);
 
 		const syncGroup = this.createSettingGroup("Synchronization");
@@ -228,6 +231,27 @@ export class ObsidianistSettingTab extends PluginSettingTab {
 								this.plugin.cacheOperation.getProjectNameByIdFromCache(
 									value,
 								);
+							void this.plugin.saveSettings();
+						}),
+				);
+		});
+	}
+
+	private addCaseInsensitiveTagSetting(group: SettingGroupLike) {
+		group.addSetting((setting) => {
+			setting
+				.setName("Case-insensitive tag matching")
+				.setDesc(
+					"Match project and label tags regardless of case (e.g. #project1 matches Project1). Exact case matches are always preferred.",
+				)
+				.addToggle((component) =>
+					component
+						.setValue(
+							this.plugin.settings.caseInsensitiveTagMatching,
+						)
+						.onChange((value) => {
+							this.plugin.settings.caseInsensitiveTagMatching =
+								value;
 							void this.plugin.saveSettings();
 						}),
 				);

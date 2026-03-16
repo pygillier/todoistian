@@ -1,6 +1,7 @@
 import {
 	TodoistApi as DoistApi,
 	Task,
+	Label,
 	ActivityEvent,
 	AddTaskArgs,
 	UpdateTaskArgs,
@@ -147,6 +148,27 @@ export class TodoistAPI {
 			await this.api.reopenTask(taskId);
 		} catch (error) {
 			throw new Error(`Error opening task: ${(error as Error).message}`);
+		}
+	}
+
+	async getAllLabels(): Promise<Label[]> {
+		try {
+			let allLabels: Label[] = [];
+			let cursor = null;
+
+			do {
+				const labels = await this.api.getLabels({
+					cursor: cursor,
+					limit: 10,
+				});
+				cursor = labels.nextCursor;
+				allLabels = [...allLabels, ...labels.results];
+			} while (cursor != null);
+
+			return allLabels;
+		} catch (error) {
+			console.error("Error while fetching labels:" + error);
+			return [];
 		}
 	}
 

@@ -344,12 +344,16 @@ export class TodoistSync {
 		comparisonKeys.forEach((key) => {
 			if (key == "labels") {
 				// Labels length is different or not all local tags in saved
+				const caseInsensitive = this.plugin.settings.caseInsensitiveTagMatching;
+				const compareFn = caseInsensitive
+					? (a: string, b: string) => a.toLowerCase() === b.toLowerCase()
+					: (a: string, b: string) => a === b;
 				if (
 					local.labels?.length !== saved.labels.length ||
 					!local.labels
 						?.sort()
 						.every(
-							(val, index) => val === saved.labels.sort()[index],
+							(val, index) => compareFn(val, saved.labels.sort()[index]),
 						)
 				) {
 					changes["labels"] = local.labels;
@@ -586,6 +590,7 @@ export class TodoistSync {
 			this.logEventCategories(eventsByType);
 			await this.syncEventCategoriesToObsidian(eventsByType);
 			await this.handleProjectEvents(eventsByType.projectEvents);
+			await this.cacheOperation.saveLabelsToCache();
 			await this.finalizeSync();
 		} catch (err) {
 			console.error("An error occurred while synchronizing:", err);

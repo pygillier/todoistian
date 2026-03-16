@@ -242,12 +242,48 @@ export class CacheOperation {
 		}
 	}
 
-	getProjectIdByNameFromCache(projectName: string): string {
-		const targetProject =
-			this.plugin.settings.todoistTasksData.projects.find(
-				(obj: Project) => obj.name === projectName,
+	getProjectIdByNameFromCache(projectName: string, caseInsensitive = false): string {
+		const projects = this.plugin.settings.todoistTasksData.projects;
+
+		// Always try exact match first
+		const exactMatch = projects.find(
+			(obj: Project) => obj.name === projectName,
+		);
+		if (exactMatch) return exactMatch.id;
+
+		// Fall back to case-insensitive match if enabled
+		if (caseInsensitive) {
+			const insensitiveMatch = projects.find(
+				(obj: Project) => obj.name.toLowerCase() === projectName.toLowerCase(),
 			);
-		return targetProject ? targetProject.id : "";
+			if (insensitiveMatch) return insensitiveMatch.id;
+		}
+
+		return "";
+	}
+
+	/**
+	 * Resolve a label name to its existing Todoist casing.
+	 * Prefers an exact match; falls back to case-insensitive if enabled.
+	 * Returns the original name if no existing label is found.
+	 */
+	resolveExistingLabelName(labelName: string, caseInsensitive = false): string {
+		const cachedLabels = this.plugin.settings.todoistTasksData.labels ?? [];
+
+		// Exact match
+		const exactMatch = cachedLabels.find((l) => l.name === labelName);
+		if (exactMatch) return exactMatch.name;
+
+		// Case-insensitive fallback
+		if (caseInsensitive) {
+			const lowerName = labelName.toLowerCase();
+			const match = cachedLabels.find(
+				(l) => l.name.toLowerCase() === lowerName,
+			);
+			if (match) return match.name;
+		}
+
+		return labelName;
 	}
 
 	getProjectNameByIdFromCache(projectId: string): string {
@@ -269,6 +305,17 @@ export class CacheOperation {
 			return true;
 		} catch (error) {
 			console.error(`Error downloading projects: ${error}`);
+			return false;
+		}
+	}
+
+	async saveLabelsToCache(): Promise<boolean> {
+		try {
+			this.plugin.settings.todoistTasksData.labels =
+				await this.plugin.todoistAPI.getAllLabels();
+			return true;
+		} catch (error) {
+			console.error(`Error downloading labels: ${error}`);
 			return false;
 		}
 	}

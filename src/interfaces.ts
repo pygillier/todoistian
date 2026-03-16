@@ -1,5 +1,6 @@
 import {
 	ActivityEvent,
+	Label,
 	PersonalProject,
 	Task,
 	WorkspaceProject,
@@ -30,6 +31,7 @@ export interface TodoistTaskData {
 	projects: Project[];
 	tasks: LocalTask[];
 	events: ActivityEvent[];
+	labels: Label[];
 }
 
 export interface FileMetadata {

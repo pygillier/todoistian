@@ -32,12 +32,16 @@ const REGEX = {
 		),
 		REMOVE_INLINE_METADATA: /%%\[\w+::\s*\w+\]%%/,
 		REMOVE_CHECKBOX: new RegExp(`^${LIST_MARKER}\\s+\\[(x|X| )\\]\\s`),
-		REMOVE_CHECKBOX_WITH_INDENTATION: new RegExp(`^([ \\t]*)?${LIST_MARKER}\\s+\\[(x|X| )\\]\\s`),
+		REMOVE_CHECKBOX_WITH_INDENTATION: new RegExp(
+			`^([ \\t]*)?${LIST_MARKER}\\s+\\[(x|X| )\\]\\s`,
+		),
 		REMOVE_TODOIST_LINK: /\[link\]\(.*?\)/,
 	},
 	ALL_TAGS: /#[\w\u4e00-\u9fa5-]+/g,
 	TASK_CHECKBOX_CHECKED: new RegExp(`${LIST_MARKER} \\[(x|X)\\] `),
-	TASK_INDENTATION: new RegExp(`^(\\s{2,}|\\t)${LIST_MARKER}\\s+\\[(x|X| )\\]`),
+	TASK_INDENTATION: new RegExp(
+		`^(\\s{2,}|\\t)${LIST_MARKER}\\s+\\[(x|X| )\\]`,
+	),
 	TAB_INDENTATION: /^(\t+)/,
 	TASK_PRIORITY: /\s!!([1-4])\s/,
 	BLANK_LINE: /^\s*$/,
